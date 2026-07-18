@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Admin.css";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://the-care.onrender.com";
 
 const Admin = () => {
     const navigate = useNavigate();

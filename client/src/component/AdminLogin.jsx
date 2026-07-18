@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./AdminLogin.css";
 
 // Backend URL
-const API_URL = "http://localhost:5000";
+const API_URL = "https://the-care.onrender.com";
 
 const AdminLogin = () => {
     const navigate = useNavigate();
