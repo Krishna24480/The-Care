@@ -2,6 +2,7 @@ import React from 'react'
 import './Footer.css'
 import Logo from '../../assets/Ac.jpeg'
 import { Link } from 'react-router-dom'
+import Cont from './Cont'
 
 const Footer = () => {
   return (
@@ -49,16 +50,20 @@ const Footer = () => {
           </div>
         </div>
 
-        <ul className="footer-links">
-          <li><Link to="/services">Services</Link></li>
-          <li><Link to="/why-us">Why Us</Link></li>
-          <li><Link to="/process">Process</Link></li>
-          <li><Link to="/contact">Contact</Link></li>
-        </ul>
+        <div className='Foot-Last'>
+          <ul className="footer-links">
+            <li><Link to="/services">Services</Link></li>
+            <li><Link to="/why-us">Why Us</Link></li>
+            <li><Link to="/process">Process</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
+          </ul>
 
-        <div className="footer-copy ">
-          &copy; 2026 The Care AC Service & Repair. All rights reserved.
-        </div>
+          <Cont/>
+
+          <div className="footer-copy ">
+            &copy; 2026 The Care AC Service & Repair. All rights reserved.
+          </div>
+     </div>
       </footer>
     </div>
   )
