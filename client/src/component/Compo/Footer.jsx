@@ -146,6 +146,10 @@ const Footer = () => {
                 <Link to="/contact">Contact</Link>
               </li>
 
+              <li>
+                <Link to="admin-login">Admin Only Use</Link>
+              </li>
+
             </ul>
 
           </div>
