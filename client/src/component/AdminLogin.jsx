@@ -21,44 +21,44 @@ const AdminLogin = () => {
     }, []);
 
     const handleChange = (e) => {
-        setData({
-            ...data,
+        setData((prevData) => ({
+            ...prevData,
             [e.target.name]: e.target.value,
-        });
+        }));
     };
 
     const handleLogin = async (e) => {
         e.preventDefault();
 
         try {
-            const response = await fetch(
-                "http://localhost:5000/api/admin/login",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(data),
-                }
-            );
+            const response = await fetch(`${API_URL}/api/admin/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            });
 
             const result = await response.json();
 
             if (response.ok) {
+                // Save token
                 localStorage.setItem("token", result.token);
 
+                // Clear form
                 setData({
                     email: "",
                     password: "",
                 });
 
+                // Redirect to admin dashboard
                 navigate("/admin");
             } else {
-                alert(result.message);
+                alert(result.message || "Login failed");
             }
         } catch (error) {
-            console.log(error);
-            alert("Server Error");
+            console.error("Login Error:", error);
+            alert("Server Error. Please try again later.");
         }
     };
 
@@ -77,7 +77,7 @@ const AdminLogin = () => {
                     placeholder="Enter Email"
                     value={data.email}
                     onChange={handleChange}
-                    autoComplete="new-email"
+                    autoComplete="off"
                     required
                 />
 
@@ -87,7 +87,7 @@ const AdminLogin = () => {
                     placeholder="Enter Password"
                     value={data.password}
                     onChange={handleChange}
-                    autoComplete="new-password"
+                    autoComplete="off"
                     required
                 />
 
