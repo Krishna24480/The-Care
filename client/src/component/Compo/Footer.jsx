@@ -8,8 +8,8 @@ const Footer = () => {
   return (
     <div>
       <div className='relative w-full font-popins bg-[#0b1120] py-24 overflow-hidden'>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-white/10 rounded-full blur-[100px] pointer-events-none"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] bg-white/5 rounded-full blur-[50px] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-100 h-100 bg-white/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-50 h-50 bg-white/5 rounded-full blur-[50px] pointer-events-none"></div>
 
         <div className='Foot font-serif relative z-10 w-full flex flex-col items-center justify-center gap-4'>
           <div className='glow flex flex-col items-center justify-center gap-4 text-white text-center'>
