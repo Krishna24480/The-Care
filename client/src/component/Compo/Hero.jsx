@@ -15,7 +15,7 @@ const Hero = () => {
         <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_65%_55%_at_85%_40%,#c8edfc_0%,transparent_65%),radial-gradient(ellipse_45%_35%_at_10%_75%,#d5f4fb_0%,transparent_55%)]" />
 
         {/* Animated Glowing Soft Blob */}
-        <div className="absolute -right-20 top-10 z-0 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-sky-400/20 to-blue-600/20 blur-3xl opacity-40 animate-[pulse_8s_ease-in-out_infinite]" />
+        <div className="absolute -right-20 top-10 z-0 w-120 h-120 rounded-full bg-gradient-to-br from-sky-400/20 to-blue-600/20 blur-3xl opacity-40 animate-[pulse_8s_ease-in-out_infinite]" />
 
         {/* Text Context Left Column */}
         <div className="relative z-10 animate-[fadeInUp_0.7s_0.1s_ease_both]">
@@ -38,14 +38,14 @@ const Hero = () => {
           {/* Main Value Proposition Title */}
           <h1 className="font-['Syne',sans-serif] text-[clamp(42px,6vw,76px)] font-black leading-[0.98] tracking-tighter mb-6 text-slate-900">
             Stay Cool,<br />
-            <span className="bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-600 bg-clip-text text-transparent drop-shadow-sm">
+            <span className="bg-linear-to-r from-sky-400 via-blue-500 to-indigo-600 bg-clip-text text-transparent drop-shadow-sm">
               All Year
             </span><br />
             Round.
           </h1>
 
           {/* Subdescription */}
-          <p className="text-[17px] text-slate-500 leading-relaxed max-w-[480px] mb-10 font-medium">
+          <p className="text-[17px] text-slate-500 leading-relaxed max-w-120 mb-10 font-medium">
             Professional AC installation, service & repair in Ahmedabad. Fast, reliable, and guaranteed — your absolute comfort is our daily priority.
           </p>
 

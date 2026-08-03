@@ -1,102 +1,136 @@
-// components/Navbar.jsx
-import React, { useState } from 'react';
-import Logo from '../assets/Ac.jpeg';
-import { Link } from 'react-router-dom';
+import React, { useState } from "react";
+import Logo from "../assets/Ac.jpeg";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className=''>
-      {/* Removed h-20, added py-5 for default height, allowed natural height adjustment */}
-      <nav className="fixed top-0 left-0 w-full z-50 bg-white shadow-md py-5 transition-all duration-300">
-        <div className="flex items-center justify-around"> {/* Changed items-baseline to items-center for better logo/text alignment */}
-          {/* Logo + Brand */}
-          <div className="flex items-center gap-3">
-            <Link to="/" onClick={() => setMenuOpen(false)}>
-              <img src={Logo} alt="The Care" className="w-10 h-10" />
-            </Link>
-            <Link
-              to="/"
-              className="text-xl font-bold"
-              onClick={() => setMenuOpen(false)}
-            >
-              The Care
-            </Link>
-          </div>
+    <nav className="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+      <div className="relative max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+        {/* Logo */}
+        <div className="flex items-center gap-3">
+          <Link to="/" onClick={() => setMenuOpen(false)}>
+            <img
+              src={Logo}
+              alt="The Care"
+              className="w-10 h-10 rounded-full object-cover"
+            />
+          </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-6">
-            <Link to="/contact" className="hover:text-blue-600">
-              Contact
-            </Link>
-            <Link to="/about" className="hover:text-blue-600">
-              About
-            </Link>
-            <Link to="/service" className="hover:text-blue-600">
-              Services
-            </Link>
-            <Link to="/price" className="hover:text-blue-600">
-              Price
-            </Link>
-            <Link to="/booking" className="hover:text-blue-600">
-              Booking
-            </Link>
-          </div>
-
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden text-3xl"
-            aria-label="Toggle menu"
+          <Link
+            to="/"
+            className="text-xl font-bold text-gray-800"
+            onClick={() => setMenuOpen(false)}
           >
-            {menuOpen ? '✕' : '☰'}
-          </button>
+            The Care
+          </Link>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Desktop Menu */}
+        <div className="hidden md:flex items-center gap-8 font-medium">
+          <Link
+            to="/contact"
+            className="hover:text-blue-600 transition duration-300"
+          >
+            Contact
+          </Link>
+
+          <Link
+            to="/about"
+            className="hover:text-blue-600 transition duration-300"
+          >
+            About
+          </Link>
+
+          <Link
+            to="/service"
+            className="hover:text-blue-600 transition duration-300"
+          >
+            Services
+          </Link>
+
+          <Link
+            to="/price"
+            className="hover:text-blue-600 transition duration-300"
+          >
+            Price
+          </Link>
+
+          <Link
+            to="/booking"
+            className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition duration-300"
+          >
+            Booking
+          </Link>
+        </div>
+
+        {/* Mobile Hamburger */}
+        <button
+          className="md:hidden text-3xl"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle Menu"
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
+
+        {/* Mobile Dropdown */}
         {menuOpen && (
-          // Added px-6 or alignment padding matching your layout so text isn't stuck to the edge
-          <div className="md:hidden flex flex-col gap-3 border-t mt-4 pt-4 px-8 bg-white">
+          <div className="absolute top-16 right-2 w-64 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden md:hidden">
+
             <Link
-              to="/contact"
-              className="py-2 hover:text-blue-600"
+              to="/"
               onClick={() => setMenuOpen(false)}
+              className="block px-6 py-4 text-lg font-medium hover:bg-blue-50 hover:text-blue-600 transition"
             >
-              Contact
+              🏠 Home
             </Link>
+
             <Link
               to="/about"
-              className="py-2 hover:text-blue-600"
               onClick={() => setMenuOpen(false)}
+              className="block px-6 py-4 text-lg font-medium hover:bg-blue-50 hover:text-blue-600 transition"
             >
-              About
+              ℹ️ About
             </Link>
+
             <Link
               to="/service"
-              className="py-2 hover:text-blue-600"
               onClick={() => setMenuOpen(false)}
+              className="block px-6 py-4 text-lg font-medium hover:bg-blue-50 hover:text-blue-600 transition"
             >
-              Services
+              🛠️ Services
             </Link>
+
             <Link
               to="/price"
-              className="py-2 hover:text-blue-600"
               onClick={() => setMenuOpen(false)}
+              className="block px-6 py-4 text-lg font-medium hover:bg-blue-50 hover:text-blue-600 transition"
             >
-              Price
+              💰 Price
             </Link>
+
             <Link
-              to="/booking"
-              className="py-2 hover:text-blue-600"
+              to="/contact"
               onClick={() => setMenuOpen(false)}
+              className="block px-6 py-4 text-lg font-medium hover:bg-blue-50 hover:text-blue-600 transition"
             >
-              Booking
+              📞 Contact
             </Link>
+
+            <div className="p-4">
+              <Link
+                to="/booking"
+                onClick={() => setMenuOpen(false)}
+                className="block w-full text-center bg-blue-600 text-white py-3 rounded-xl hover:bg-blue-700 transition"
+              >
+                Book Now
+              </Link>
+            </div>
           </div>
         )}
-      </nav>
-    </div>
+      </div>
+    </nav>
   );
 };
 
