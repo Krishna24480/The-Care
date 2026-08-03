@@ -1,28 +1,580 @@
-.Hyy{
-     padding: 8px;
-     margin-top: 10px;
+.hero {
+     width: 100%;
+     overflow: hidden;
 }
 
-.card{
-     padding: 30px
+
+/* HERO SECTION */
+
+.hero-section {
+     min-height: 100vh;
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     align-items: center;
+
+     padding: 140px 64px 80px;
+
+     gap: 80px;
+
+     position: relative;
+
+     background: #f8fafc;
 }
 
-.stat{
-     margin-top: 10px;
+
+
+/* BACKGROUND */
+
+.hero-background {
+
+     position: absolute;
+     inset: 0;
+
+     background:
+          radial-gradient(ellipse 65% 55% at 85% 40%,
+               #c8edfc 0%,
+               transparent 65%),
+
+          radial-gradient(ellipse 45% 35% at 10% 75%,
+               #d5f4fb 0%,
+               transparent 55%);
+
+}
+
+
+
+.hero-glow {
+
+     position: absolute;
+
+     right: -80px;
+     top: 40px;
+
+     width: 480px;
+     height: 480px;
+
+     border-radius: 50%;
+
+     background:
+          linear-gradient(135deg,
+               rgba(56, 189, 248, .25),
+               rgba(37, 99, 235, .25));
+
+     filter: blur(80px);
+
+     animation: pulse 8s infinite;
+
+}
+
+
+
+/* LEFT SIDE */
+
+.hero-content {
+
+     position: relative;
+
+     z-index: 2;
+
+     animation: fadeUp .7s ease;
+
+}
+
+
+
+.company-header {
+
+     display: flex;
+
+     align-items: center;
+
+     gap: 16px;
+
+     margin-bottom: 25px;
+
+}
+
+
+
+.company-logo {
+
+     width: 64px;
+     height: 64px;
+
+     object-fit: contain;
+
+     border-radius: 20px;
+
+     background: white;
+
+     border: 1px solid white;
+
+     box-shadow:
+          0 8px 24px rgba(14, 165, 233, .18);
+
+}
+
+
+
+.company-header h2 {
+
+     font-size: 34px;
+
+     font-weight: 900;
+
+     margin: 0;
+
+     color: #0f172a;
+
+}
+
+
+
+.company-header p {
+
+     margin: 6px 0 0;
+
+     color: #0369a1;
+
+     font-weight: 800;
+
+}
+
+
+
+.hero-content h1 {
+
+     font-size: clamp(42px, 6vw, 76px);
+
+     line-height: .98;
+
+     letter-spacing: -3px;
+
+     font-weight: 900;
+
+     margin-bottom: 25px;
+
+     color: #0f172a;
+
+}
+
+
+
+.hero-content h1 span {
+
+     background:
+          linear-gradient(90deg,
+               #38bdf8,
+               #2563eb,
+               #4f46e5);
+
+     background-clip: text;
+
+     color: transparent;
+
+}
+
+
+
+.hero-description {
+
+     max-width: 480px;
+
+     font-size: 17px;
+
+     line-height: 1.7;
+
+     color: #64748b;
+
+     margin-bottom: 40px;
+
+}
+
+
+
+/* BUTTONS */
+
+
+.hero-buttons {
+
+     display: flex;
+
+     gap: 16px;
+
+     flex-wrap: wrap;
+
+}
+
+
+
+.primary-btn,
+.secondary-btn {
+
+     padding: 16px 32px;
+
+     border-radius: 50px;
+
+     font-weight: 700;
+
+     text-decoration: none;
+
+     transition: .3s;
+
+}
+
+
+
+.primary-btn {
+
+     color: white;
+
+     background:
+          linear-gradient(90deg,
+               #0ea5e9,
+               #2563eb);
+
+     box-shadow:
+          0 8px 25px rgba(14, 165, 233, .3);
+
+}
+
+
+
+.primary-btn:hover,
+.secondary-btn:hover {
+
+     transform: translateY(-4px);
+
+}
+
+
+
+.secondary-btn {
+
+     background: white;
+
+     border: 1px solid #e2e8f0;
+
+     color: #334155;
+
+}
+
+
+
+/* CARD */
+
+
+.hero-card-wrapper {
+
+     position: relative;
+
+     z-index: 2;
+
+     animation: fadeUp .7s ease .2s both;
+
+}
+
+
+
+.card-glow {
+
+     position: absolute;
+
+     inset: 20px;
+
+     background:
+          linear-gradient(45deg,
+               #38bdf8,
+               #2563eb);
+
+     opacity: .2;
+
+     filter: blur(35px);
+
+     border-radius: 32px;
+
+}
+
+
+
+.comfort-card {
+
+     position: relative;
+
+     background: rgba(255, 255, 255, .9);
+
+     backdrop-filter: blur(20px);
+
+     padding: 32px;
+
+     border-radius: 32px;
+
+     box-shadow:
+          0 24px 68px rgba(14, 165, 233, .14);
+
+}
+
+
+
+/* TEMPERATURE */
+
+
+.temperature-card {
+
+     position: relative;
+
+     overflow: hidden;
+
+     padding: 32px;
+
+     border-radius: 32px;
+
+     color: white;
+
+     background:
+          linear-gradient(135deg,
+               #38bdf8,
+               #2563eb);
+
+}
+
+
+
+.snow-icon {
+
+     position: absolute;
+
+     right: -10px;
+
+     bottom: -20px;
+
+     font-size: 140px;
+
+     opacity: .1;
+
+}
+
+
+
+.status-title {
+
+     font-size: 12px;
+
+     letter-spacing: 2px;
+
+     font-weight: 800;
+
+}
+
+
+
+.temperature {
+
+     font-size: 84px;
+
+     font-weight: 900;
+
+}
+
+
+
+.temperature sup {
+
+     font-size: 34px;
+
+}
+
+
+
+.status-text {
+
+     font-size: 13px;
+
+}
+
+
+
+/* METRICS */
+
+
+.metrics {
+
+     display: grid;
+
+     grid-template-columns: 1fr 1fr;
+
+     gap: 16px;
+
+     margin-top: 20px;
+
+}
+
+
+
+.metric-box {
+
      padding: 20px;
+
+     background: #f8fafc;
+
+     border-radius: 20px;
+
 }
 
-.hero{
-     margin-top: 65px;
-     background-color: aliceblue;
-     word-spacing: 3px;
+
+
+.metric-box h3 {
+
+     margin: 0;
+
+     font-size: 28px;
+
 }
 
-.HH{
-     margin-bottom: 60px;
+
+
+.metric-box p {
+
+     color: #94a3b8;
+
+     font-size: 12px;
+
 }
 
-.Map{
-     padding: 10px;
-     margin-inline:auto ;
+
+
+/* ACTIVE */
+
+
+.active-box {
+
+     margin-top: 20px;
+
+     padding: 14px 20px;
+
+     border-radius: 20px;
+
+     background: #ecfdf5;
+
+     color: #047857;
+
+     font-weight: 700;
+
+}
+
+
+
+.status-dot {
+
+     display: inline-block;
+
+     width: 10px;
+
+     height: 10px;
+
+     background: #10b981;
+
+     border-radius: 50%;
+
+     margin-right: 10px;
+
+     animation: pulse 2s infinite;
+
+}
+
+
+
+/* ANIMATION */
+
+
+@keyframes fadeUp {
+
+     from {
+
+          opacity: 0;
+
+          transform: translateY(30px);
+
+     }
+
+     to {
+
+          opacity: 1;
+
+          transform: translateY(0);
+
+     }
+
+}
+
+
+
+@keyframes pulse {
+
+     50% {
+
+          opacity: .5;
+
+     }
+
+}
+
+
+
+/* RESPONSIVE */
+
+
+@media(max-width:900px) {
+
+     .hero-section {
+
+          grid-template-columns: 1fr;
+
+          padding: 120px 25px 60px;
+
+     }
+
+
+     .hero-content h1 {
+
+          letter-spacing: -1px;
+
+     }
+
+
+     .comfort-card {
+
+          max-width: 500px;
+
+          margin: auto;
+
+     }
+
+}
+
+
+
+@media(max-width:500px) {
+
+     .hero-buttons {
+
+          flex-direction: column;
+
+     }
+
+
+     .primary-btn,
+     .secondary-btn {
+
+          text-align: center;
+
+     }
+
+
+     .temperature {
+
+          font-size: 65px;
+
+     }
+
 }
