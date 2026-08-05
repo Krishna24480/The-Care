@@ -64,10 +64,8 @@ const Footer = () => {
 
             </div>
 
-            <p className="footer-description">
-              Professional AC installation, maintenance and repair
-              services in Ahmedabad. We provide reliable and affordable
-              cooling solutions for homes and businesses.
+            <p className="footer-dialog">
+              Cool AC , Cool Envirnoment
             </p>
 
             <div className="footer-address">

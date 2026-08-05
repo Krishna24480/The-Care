@@ -130,8 +130,11 @@
     font-weight: 600;
 }
 
-.footer-description {
-    color: #6b7280;
+.footer-dialog{
+    color: #4c8dd2;
+    font-weight: 550;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: x-large;
     line-height: 1.8;
     margin-bottom: 25px;
 }

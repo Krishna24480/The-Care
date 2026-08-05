@@ -62,7 +62,7 @@ const Navbar = () => {
 
           <Link
             to="/booking"
-            className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition"
+            className=" hover:text-blue-700 transition"
           >
             Booking
           </Link>

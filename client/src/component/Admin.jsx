@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./Admin.css";
 
 const API_URL = "https://the-care.onrender.com";
+// const API_URL = "http://localhost:5000";
 
 const Admin = () => {
     const navigate = useNavigate();
@@ -38,7 +39,7 @@ const Admin = () => {
             } else {
                 console.log(data);
 
-                alert(data.message || "Unauthorized Access");
+                alert(data.message || "Unauthorized Access") //Yaha
 
                 localStorage.removeItem("token");
                 navigate("/admin-login");
