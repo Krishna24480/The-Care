@@ -1,12 +1,7 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 .services-page {
     background-color:var(--color-blue-100);
     min-height: 100vh;
+    margin: 33px;
     padding: 60px 20px;
 }
 
