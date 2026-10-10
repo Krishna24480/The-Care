@@ -2,11 +2,25 @@ const jwt = require("jsonwebtoken");
 
 const auth = (req, res, next) => {
     try {
-        const token = req.headers.authorization;
+        const authHeader = req.headers.authorization;
+
+        if (!authHeader) {
+            return res.status(401).json({
+                success: false,
+                message: "No Token Provided",
+            });
+        }
+
+        // Expected format:
+        // Authorization: Bearer YOUR_TOKEN
+        const token = authHeader.startsWith("Bearer ")
+            ? authHeader.split(" ")[1]
+            : authHeader;
 
         if (!token) {
             return res.status(401).json({
-                message: "No Token Provided",
+                success: false,
+                message: "Invalid Authorization Header",
             });
         }
 
@@ -19,10 +33,11 @@ const auth = (req, res, next) => {
 
         next();
     } catch (error) {
-        console.log(error);
+        console.error("❌ Auth Error:", error.message);
 
         return res.status(401).json({
-            message: "Invalid Token",
+            success: false,
+            message: "Invalid or Expired Token",
         });
     }
 };

@@ -19,33 +19,49 @@ const Admin = () => {
         try {
             const token = localStorage.getItem("token");
 
+            // No token
             if (!token) {
                 navigate("/admin-login", { replace: true });
                 return;
             }
 
-            const response = await fetch(`${API_URL}/api/bookings`, {
-                method: "GET",
-                headers: {
-                    "Content-Type": "application/json",
-                    Authorization: token,
-                },
-            });
+            const response = await fetch(
+                `${API_URL}/api/bookings`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            );
 
             const data = await response.json();
 
-            if (response.ok && Array.isArray(data)) {
-                setBookings(data);
-            } else {
-                console.log(data);
+            console.log("Bookings Response:", data);
 
-                alert(data.message || "Unauthorized Access") //Yaha
+            if (response.ok && data.success) {
+                setBookings(data.bookings || []);
+            } else {
+                console.log("Unauthorized:", data);
+
+                alert(
+                    data.message ||
+                    "Unauthorized Access"
+                );
 
                 localStorage.removeItem("token");
-                navigate("/admin-login");
+
+                navigate("/admin-login", {
+                    replace: true,
+                });
             }
         } catch (error) {
-            console.error(error);
+            console.error(
+                "Fetch Bookings Error:",
+                error
+            );
+
             alert("Server Error");
         } finally {
             setLoading(false);
@@ -54,7 +70,10 @@ const Admin = () => {
 
     const logout = () => {
         localStorage.removeItem("token");
-        navigate("/");
+
+        navigate("/", {
+            replace: true,
+        });
     };
 
     const deleteBooking = async (id) => {
@@ -67,32 +86,52 @@ const Admin = () => {
         try {
             const token = localStorage.getItem("token");
 
+            if (!token) {
+                navigate("/admin-login", {
+                    replace: true,
+                });
+                return;
+            }
+
             const response = await fetch(
                 `${API_URL}/api/bookings/${id}`,
                 {
                     method: "DELETE",
                     headers: {
                         "Content-Type": "application/json",
-                        Authorization: token,
+                        Authorization: `Bearer ${token}`,
                     },
                 }
             );
 
             const data = await response.json();
 
-            if (response.ok) {
-                alert(data.message);
+            console.log("Delete Response:", data);
+
+            if (response.ok && data.success) {
+                alert(
+                    data.message ||
+                    "Booking Deleted Successfully"
+                );
 
                 setBookings((prevBookings) =>
                     prevBookings.filter(
-                        (booking) => booking._id !== id
+                        (booking) =>
+                            booking._id !== id
                     )
                 );
             } else {
-                alert(data.message || "Delete Failed");
+                alert(
+                    data.message ||
+                    "Delete Failed"
+                );
             }
         } catch (error) {
-            console.error(error);
+            console.error(
+                "Delete Booking Error:",
+                error
+            );
+
             alert("Server Error");
         }
     };
@@ -135,13 +174,21 @@ const Admin = () => {
                         <tbody>
                             {bookings.map((booking) => (
                                 <tr key={booking._id}>
-                                    <td>{booking.name}</td>
+                                    <td>
+                                        {booking.name}
+                                    </td>
 
-                                    <td>{booking.phone}</td>
+                                    <td>
+                                        {booking.phone}
+                                    </td>
 
-                                    <td>{booking.address}</td>
+                                    <td>
+                                        {booking.address}
+                                    </td>
 
-                                    <td>{booking.service}</td>
+                                    <td>
+                                        {booking.service}
+                                    </td>
 
                                     <td>
                                         {booking.createdAt
